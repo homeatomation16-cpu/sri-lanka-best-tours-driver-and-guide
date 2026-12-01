@@ -18,7 +18,7 @@ import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 
 import "../globals.css";
 import "../theme.css";
-import { getTheme, isCustomBrand, themeToCss, THEME_INIT_SCRIPT } from "@/lib/theme";
+import { getTheme, isCustomBrand, themeToCss } from "@/lib/theme";
 import { ThemeModeProvider } from "@/components/ThemeToggle";
 
 import SiteMotion from "@/components/SiteMotion";
@@ -35,6 +35,7 @@ import PageTracker from "@/components/PageTracker";
 import Snowfall from "@/components/Snowfall";
 import ChristmasGarland from "@/components/ChristmasGarland";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import ThemeProviders from "@/components/ThemeProviders";
 
 /* =========================================================
    1. SITE CONFIG
@@ -457,7 +458,6 @@ export default async function LocaleLayout({
     >
       <head>
         <style id="site-theme" dangerouslySetInnerHTML={{ __html: themeToCss(theme) }} />
-        {theme.mode === "visitor" && <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />}
         {/* =================================================
             JSON-LD STRUCTURED DATA
         ================================================= */}
@@ -484,6 +484,7 @@ export default async function LocaleLayout({
           font-sans
         "
       >
+        <ThemeProviders forced={theme.mode === "visitor" ? undefined : theme.mode}>
         {/* =================================================
             GOOGLE TAG MANAGER
         ================================================= */}
@@ -560,11 +561,12 @@ export default async function LocaleLayout({
           {/* anonymous visitor analytics (see Admin → Analytics) */}
           <PageTracker />
 
-          {/* falling snowflakes over the whole site */}
+          {/* falling snowflakes over the whole site (kept out of cards / tour cards / text) */}
           {theme.preset === "christmas" && <Snowfall />}
         </ThemeModeProvider>
         </ContactProvider>
         </NextIntlClientProvider>
+        </ThemeProviders>
       </body>
     </html>
   );

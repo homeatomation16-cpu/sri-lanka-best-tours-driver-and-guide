@@ -70,7 +70,7 @@ export default async function TourCollections({ locale }: { locale: string }) {
             <div className="relative grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.12fr)] items-start gap-2 sm:gap-4 lg:gap-10 lg:pb-12">
               {honeymoon.map((card, index) => (
                 <div key={card.id} className={offsets[index % 3]}>
-                  <article className="group relative h-full overflow-hidden rounded-[2rem] shadow-xl transition-transform duration-500 hover:-translate-y-1 max-lg:rounded-2xl">
+                    <article className="tour-collection-card group relative z-[61] h-full overflow-hidden rounded-[2rem] border border-border shadow-xl transition-transform duration-500 hover:-translate-y-1 max-lg:rounded-2xl dark:shadow-none">
                     <div className={`relative overflow-hidden bg-emerald-900 ${heights[index % 3]}`}>
                       <Image src={card.image} alt={card.title} fill sizes="(min-width: 1024px) 33vw, 34vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                       <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-emerald-950/90 via-emerald-950/20 to-transparent" />
@@ -103,19 +103,19 @@ export default async function TourCollections({ locale }: { locale: string }) {
               <div className="flex flex-wrap justify-center gap-6">
                 {cards.map((card) => (
                   <div key={card.id} className="w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
-                    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-12px_rgb(15_23_42/0.2)] transition-transform duration-500 hover:-translate-y-1">
+                    <article className="tour-collection-card group relative z-[61] flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-transform duration-500 hover:-translate-y-1 dark:shadow-none">
                       <div className="relative aspect-2/1 overflow-hidden bg-emerald-900 sm:aspect-4/3">
                         <Image src={card.image} alt={card.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                       </div>
                       <div className="flex flex-1 flex-col p-4 sm:p-5">
-                        <h3 className="font-playfair text-xl leading-snug text-slate-900">
+                        <h3 className="font-playfair text-xl leading-snug text-foreground">
                           <Link href={`/tours/${card.id}`} className="after:absolute after:inset-0 focus:outline-none">{card.title}</Link>
                         </h3>
-                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
                           {[card.duration > 0 ? t("daysCount", { count: card.duration }) : "", card.route.join(", ")].filter(Boolean).join(" · ")}
                         </p>
                         <div className="mt-auto flex items-end justify-between gap-3 border-t border-stone-100 pt-4">
-                          <p className="text-sm font-medium text-emerald-800">{priceText(card)}</p>
+                          <p className="text-sm font-medium text-gold">{priceText(card)}</p>
                           <ArrowRight className="h-4 w-4 text-amber-600 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" aria-hidden />
                         </div>
                       </div>
