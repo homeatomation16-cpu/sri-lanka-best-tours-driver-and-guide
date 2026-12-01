@@ -105,11 +105,11 @@ export default async function ToursPage({
 
   const chipClass = (active: boolean) =>
     `whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-      active ? "border-amber-500 bg-amber-500 text-slate-950" : "border-slate-200 bg-white text-slate-700 hover:border-amber-400 hover:text-slate-950"
+      active ? "border-primary bg-primary text-white" : "border-border bg-card text-foreground hover:border-brand/40 hover:text-brand"
     }`;
 
   return (
-    <div className="min-h-screen bg-[#f9f7f2]">
+    <div className="min-h-screen bg-background text-foreground">
       <JsonLd data={sectionBreadcrumb(locale, (await getTranslations({ locale, namespace: "nav" }))("home"), (await getTranslations({ locale, namespace: "nav" }))("tours"), "/tours")} />
       {/* ── Hero Section ── */}
       <section className="relative flex min-h-[55vh] items-end overflow-hidden bg-slate-950 text-white">
@@ -124,8 +124,8 @@ export default async function ToursPage({
 
       <div className="mx-auto max-w-7xl px-6 py-12">
         <div className="mb-8">
-          <h2 className="font-playfair text-3xl text-slate-900">{t("exploreTours")}</h2>
-          <p className="mt-2 text-slate-600">{t("exploreDesc")}</p>
+          <h2 className="font-playfair text-3xl text-foreground">{t("exploreTours")}</h2>
+          <p className="mt-2 text-muted">{t("exploreDesc")}</p>
         </div>
 
         {/* ── Filters: category + tour length ── */}
@@ -158,13 +158,13 @@ export default async function ToursPage({
               <div className="mb-6">
                 {group.eyebrow && <p className="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-amber-600">{group.eyebrow}</p>}
                 {group.title && <h2 className="font-playfair text-3xl text-slate-900">{group.title}</h2>}
-                {group.months && <p className="mt-1 text-sm font-medium text-teal-700">{group.months}</p>}
+                {group.months && <p className="mt-1 text-sm font-medium text-brand">{group.months}</p>}
               </div>
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {group.items.map((tour, index) => (
                   <article
                     key={tour.id}
-                    className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_10px_30px_-18px_rgb(15_23_42/0.35)] transition-transform duration-500 hover:-translate-y-1"
+                    className="group relative z-[61] flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-transform duration-500 hover:-translate-y-1 hover:border-brand/40 dark:shadow-none"
                   >
                     <div className="relative aspect-16/10 overflow-hidden sm:aspect-4/3">
                       <Image
@@ -180,32 +180,32 @@ export default async function ToursPage({
                     </div>
 
                     <div className="flex flex-1 flex-col p-5">
-                      <h3 className="font-playfair text-xl leading-snug text-slate-900">
+                      <h3 className="font-playfair text-xl leading-snug text-foreground">
                         {/* Stretched link: the whole card opens the tour */}
                         <Link href={`/tours/${tour.id}`} className="after:absolute after:inset-0 focus:outline-none">
                           {tour.title}
                         </Link>
                       </h3>
 
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">
                         {[`${tour.duration} ${tour.duration === 1 ? t("day") : t("days")}`, tour.stops.join(", ")].filter(Boolean).join(" · ")}
                       </p>
 
                       {!tour.stops.length && tour.shortDescription && (
-                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-500">{tour.shortDescription}</p>
+                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{tour.shortDescription}</p>
                       )}
 
-                      <div className="mt-auto flex items-end justify-between gap-3 border-t border-slate-100 pt-4">
+                      <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-4">
                         {tour.price ? (
-                          <p className="text-sm text-slate-500">
-                            {t("from")} <span className="text-lg font-semibold text-amber-600">${tour.price.toLocaleString("en-US")}</span>
+                          <p className="text-sm text-muted">
+                            {t("from")} <span className="text-lg font-semibold text-gold">${tour.price.toLocaleString("en-US")}</span>
                           </p>
                         ) : (
-                          <p className="text-sm font-medium text-teal-700">{t("priceOnRequest")}</p>
+                          <p className="text-sm font-medium text-brand">{t("priceOnRequest")}</p>
                         )}
                         <span
                           aria-hidden="true"
-                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-amber-500/60 text-amber-600 transition-colors group-hover:bg-amber-500 group-hover:text-slate-950"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-white transition-colors group-hover:brightness-110"
                         >
                           <ArrowRight className="h-4 w-4 rtl:rotate-180" />
                         </span>
@@ -218,12 +218,12 @@ export default async function ToursPage({
           ))}
 
         {/* ── Tailor-made call to action ── */}
-        <section className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-[#102d35] p-6 text-white sm:flex-row sm:items-center sm:p-10">
+        <section className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-brand p-6 text-white sm:flex-row sm:items-center sm:p-10">
           <div>
             <h2 className="font-playfair text-3xl">{t("cantFind")}</h2>
             <p className="mt-2 text-white/80">{t("cantFindDesc")}</p>
           </div>
-          <Link href="/tailor-made-tours" className="shrink-0 rounded-full bg-amber-500 px-6 py-3 font-semibold text-slate-950 transition-colors hover:bg-amber-400">
+          <Link href="/tailor-made-tours" className="shrink-0 rounded-full bg-primary px-6 py-3 font-semibold text-white transition-colors hover:brightness-110">
             {t("planTailor")}
           </Link>
         </section>

@@ -102,19 +102,32 @@ export default function Snowfall() {
     let raf = 0;
     let last = performance.now();
 
-    /* ---- snow that settles on cards, buttons and headings ---- */
-    const SURFACES =
-      '.travel-card, .vl-card, .stat-card, .seasonal-photo-card, [class*="rounded-2xl"][class*="shadow"], [class*="rounded-3xl"][class*="shadow"], [class*="rounded-xl"][class*="shadow"], main a[class*="rounded-full"], main button[class*="rounded-full"]';
+    /* ---- snow that settles on pill buttons only (never inside cards / tour cards) ---- */
+    const SETTLE_ON_SURFACES = false;
+    const SURFACES = 'main a[class*="rounded-full"], main button[class*="rounded-full"]';
+    /* ---- cards where snow must stay out: no snow piles inside, no flakes drawn inside ---- */
+    const CARDS =
+      '.travel-card, .vl-card, .stat-card, .seasonal-photo-card, .package-story-card, .tour-card, .tours-card, article, [class*="rounded-2xl"][class*="shadow"], [class*="rounded-3xl"][class*="shadow"], [class*="rounded-xl"][class*="shadow"]';
     const CELL = 4; // px per pile column
     type Surface = { el: Element; left: number; top: number; width: number; pile: Float32Array; max: number; radius: number; drips: number[]; stars: Star[]; rl: number; rw: number };
     type Star = { t: number; size: number; rot: number; sprite: number; twinkle: number; sink: number };
+    type Rect = { left: number; top: number; right: number; bottom: number };
     const piles = new WeakMap<Element, Float32Array>();
     const dripsOf = new WeakMap<Element, number[]>();
     const starsOf = new WeakMap<Element, Star[]>();
     let surfaces: Surface[] = [];
+    let cardRects: Rect[] = []; // cards: snow is neither piled on nor drawn inside them
     let rectsDirty = true;
     let frame = 0;
     const markDirty = () => (rectsDirty = true);
+
+    /** Is (x, y) inside any card / tour card? */
+    const insideCard = (x: number, y: number) => {
+      for (const r of cardRects) {
+        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return true;
+      }
+      return false;
+    };
 
     // Discover surfaces without measuring the whole page. Geometry, nested-match
     // deduplication and corner styles are needed only for nearby elements.
@@ -136,7 +149,12 @@ export default function Snowfall() {
       return r;
     };
     const scanSurfaces = () => {
-      const found = Array.from(document.querySelectorAll(SURFACES)).filter((el) => !el.closest("header, [aria-hidden=true]"));
+      // Snow no longer settles on buttons or text: falling flakes only.
+      const found: Element[] = SETTLE_ON_SURFACES
+        ? Array.from(document.querySelectorAll(SURFACES)).filter(
+            (el) => !el.closest("header, [aria-hidden=true]") && !el.closest(CARDS),
+          )
+        : [];
       const previous = new Set(candidates);
       candidates = found;
       candidates.forEach((el) => {
@@ -149,6 +167,12 @@ export default function Snowfall() {
     const refreshSurfaces = () => {
       rectsDirty = false;
       const next: Surface[] = [];
+      // card rects (re-measured on scroll/resize/streaming) for keeping snow out of cards
+      cardRects = Array.from(document.querySelectorAll(CARDS))
+        .filter((el) => !el.closest("header, [aria-hidden=true]"))
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width >= 8 && r.height >= 8)
+        .map((r) => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom }));
       const visible = candidates.filter((el) => el.isConnected && nearby.has(el));
       const rects = new Map(visible.map((el) => [el, el.getBoundingClientRect()] as const));
       visible.forEach((el) => {
@@ -319,7 +343,8 @@ export default function Snowfall() {
 
     const spawn = (anywhere: boolean): Flake => {
       const crystal = Math.random() < 0.4;
-      const size = crystal ? 10 + Math.random() * 22 : 1.2 + Math.random() * 2.3;
+      // only the big crystal snowflakes sized down a bit; small specks unchanged
+      const size = crystal ? 4 + Math.random() * 8 : 1.2 + Math.random() * 2.3;
       return {
         x: Math.random() * w,
         y: anywhere ? Math.random() * h : -size * 2,
@@ -399,6 +424,8 @@ export default function Snowfall() {
           flakes[i] = spawn(false);
           continue;
         }
+        // snow must stay out of cards / tour cards (and the text inside them): don't draw inside
+        if (insideCard(f.x, f.y)) continue;
         ctx.globalAlpha = f.alpha;
         if (f.sprite) {
           ctx.save();

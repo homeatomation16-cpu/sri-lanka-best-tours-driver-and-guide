@@ -306,7 +306,7 @@ export default function HeroVideo({ slides }: { slides?: HeroSlideInput[] }) {
         <h1 className="hero-display max-w-4xl font-playfair text-4xl leading-[1.08] sm:text-6xl lg:text-7xl">{t("brand")}</h1>
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl">{t("subtitle")}</p>
         <div className="mt-9 flex flex-wrap gap-4">
-          <Link href="/tours" className="hero-primary-cta rounded-full bg-amber-400 px-7 py-4 font-semibold transition-colors hover:bg-amber-300">{t("cta")}</Link>
+          <Link href="/tours" className="hero-primary-cta rounded-full bg-primary px-7 py-4 font-semibold text-white transition-colors hover:brightness-110">{t("cta")}</Link>
           <Link href="/contact" className="rounded-full border border-white/60 bg-white/10 px-7 py-4 font-semibold backdrop-blur-sm transition-colors hover:bg-white/20">{t("ctaContact")}</Link>
         </div>
       </div>

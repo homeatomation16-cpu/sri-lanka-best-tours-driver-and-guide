@@ -49,12 +49,12 @@ export default function Navbar() {
 
   // Transparent over the hero; solid white once the page scrolls (or the mobile menu is open).
   const solid = scrolled || mobileOpen;
-  const textColor = solid ? "text-slate-800" : "text-white";
+  const textColor = solid ? "text-foreground" : "text-white";
 
   return (
     <nav
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        solid ? "bg-white shadow-md" : "bg-linear-to-b from-black/40 to-transparent"
+        solid ? "bg-background/90 shadow-md backdrop-blur" : "bg-linear-to-b from-black/40 to-transparent"
       }`}
     >
       <div className="flex h-16 w-full items-center gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8 xl:h-20 2xl:px-10">
@@ -66,14 +66,14 @@ export default function Navbar() {
             width={48}
             height={48}
             priority
-            className="h-9 w-9 shrink-0 rounded-full border-2 border-[#0f2a4a] bg-white object-contain p-0.5 shadow-sm sm:h-12 sm:w-12"
+            className="h-9 w-9 shrink-0 rounded-full border-2 border-brand bg-white object-contain p-0.5 shadow-sm sm:h-12 sm:w-12"
           />
           {/* Wordmark: stacked on phones ("SRI LANKA / BEST TOURS / DRIVER & GUIDE"), two lines from sm up */}
           <span aria-hidden className="flex min-w-0 flex-col whitespace-nowrap font-bold uppercase leading-[1.1]" style={{ fontFamily: '"Poppins", sans-serif' }}>
-            <span className={`text-[0.8rem] tracking-[0.06em] sm:text-lg 2xl:text-xl ${solid ? "text-[#0f2a4a]" : "text-white"}`}>
+            <span className={`text-[0.8rem] tracking-[0.06em] sm:text-lg 2xl:text-xl ${solid ? "text-brand" : "text-white"}`}>
               Sri Lanka <br className="sm:hidden" />Best Tours
             </span>{" "}
-            <span className={`mt-0.5 text-[0.6rem] tracking-[0.14em] sm:mt-1 sm:text-[0.72rem] sm:tracking-[0.22em] 2xl:text-[0.8rem] ${solid ? "text-teal-600" : "text-[#48d4b0]"}`}>Driver &amp; Guide</span>
+            <span className={`mt-0.5 text-[0.6rem] tracking-[0.14em] sm:mt-1 sm:text-[0.72rem] sm:tracking-[0.22em] 2xl:text-[0.8rem] ${solid ? "text-muted" : "text-white/80"}`}>Driver &amp; Guide</span>
           </span>
         </Link>
 
@@ -87,8 +87,8 @@ export default function Navbar() {
                   href={item.link}
                   aria-current={active ? "page" : undefined}
                   className={`relative flex min-h-11 items-center whitespace-nowrap rounded-full px-1.5 text-[0.78rem] font-medium transition-colors 2xl:px-2.5 2xl:text-[0.88rem] ${
-                    solid ? "text-slate-700 hover:text-slate-950" : "text-white/90 hover:text-white"
-                  } ${active ? "after:absolute after:inset-x-2 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-amber-500 2xl:after:inset-x-3" : ""}`}
+                    solid ? "text-muted hover:text-foreground" : "text-white/90 hover:text-white"
+                  } ${active ? "after:absolute after:inset-x-2 after:bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary 2xl:after:inset-x-3" : ""}`}
                 >
                   {item.name}
                 </Link>
@@ -118,7 +118,7 @@ export default function Navbar() {
 
           <Link
             href="/booking"
-            className="hidden items-center justify-center rounded-full bg-amber-500 px-6 py-3 text-sm font-medium text-slate-950 shadow-[0_8px_24px_-10px_rgb(201_154_59/0.8)] transition-all duration-300 hover:bg-amber-400 sm:inline-flex"
+            className="hidden items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-white shadow-md transition-all duration-300 hover:brightness-110 sm:inline-flex"
           >
             {tHome("bookNow")}
           </Link>
@@ -147,7 +147,7 @@ export default function Navbar() {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
             id="mobile-navigation"
-            className="max-h-[80svh] overflow-y-auto border-t border-slate-200 bg-white xl:hidden"
+            className="max-h-[80svh] overflow-y-auto border-t border-border bg-background xl:hidden"
           >
             <div className="flex flex-col items-center gap-6 py-8 text-lg">
               {menu.map((item) => (
@@ -156,7 +156,7 @@ export default function Navbar() {
                   href={item.link}
                   onClick={() => setMobileOpen(false)}
                   aria-current={isActive(item.link) ? "page" : undefined}
-                  className={`transition-colors hover:text-amber-600 ${isActive(item.link) ? "font-semibold text-amber-600" : "text-slate-700"}`}
+                  className={`transition-colors hover:text-primary ${isActive(item.link) ? "font-semibold text-primary" : "text-foreground"}`}
                 >
                   {item.name}
                 </Link>
@@ -165,12 +165,12 @@ export default function Navbar() {
               <Link
                 href="/booking"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-full bg-amber-500 px-8 py-3 font-semibold text-slate-950 hover:bg-amber-400"
+                className="rounded-full bg-primary px-8 py-3 font-semibold text-white hover:brightness-110"
               >
                 {tHome("bookNow")}
               </Link>
 
-              <a href={contact.whatsappme} target="_blank" rel="noopener noreferrer" className="font-medium text-emerald-600">
+              <a href={contact.whatsappme} target="_blank" rel="noopener noreferrer" className="font-medium text-brand">
                 {t("whatsapp")}
               </a>
             </div>
