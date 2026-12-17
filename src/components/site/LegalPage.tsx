@@ -46,7 +46,7 @@ export async function LegalShell({
           <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-slate-500">Last updated: {doc.updated}</p>
           {children}
 
-          <aside className="mt-10 rounded-2xl bg-slate-900 p-5 text-white sm:p-7">
+          <aside className="mt-10 rounded-2xl bg-slate-900 p-5 text-white sm:p-7" data-analytics-location="legal_page">
             <p className="font-playfair text-xl sm:text-2xl">Questions about this page?</p>
             <p className="mt-1 text-sm text-white/70">Contact {contact.brand} — we usually reply within a few hours.</p>
             <div className="mt-4 flex flex-wrap gap-2.5 text-sm">

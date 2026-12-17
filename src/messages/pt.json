@@ -414,7 +414,25 @@
     "editDetails": "Editar dados",
     "invalidCode": "O código está errado ou expirou. Peça um novo.",
     "verifyAgain": "A sua verificação expirou. Peça um novo código.",
-    "missingFields": "Indique o seu nome, um e-mail válido e o número de passageiros."
+    "missingFields": "Indique o seu nome, um e-mail válido e o número de passageiros.",
+    "reference": "Referência do pedido: {ref}",
+    "requestReceived": "Obrigado, recebemos o seu pedido. Responderemos por e-mail, normalmente em 24 horas.",
+    "detailsRequired": "Introduza o seu nome, um e-mail válido e uma data de início.",
+    "childAgesRequired": "Selecione a idade de cada criança.",
+    "resendIn": "Novo código disponível em {seconds} s",
+    "verifying": "A verificar o código…",
+    "page": {
+      "title": "Peça o seu passeio pelo Sri Lanka",
+      "intro": "Indique as datas da viagem e o tamanho do grupo. Verificamos a disponibilidade do motorista e do veículo e enviamos um orçamento personalizado, normalmente em 24 horas. O pedido é gratuito e sem compromisso.",
+      "stepsTitle": "Como funciona a reserva",
+      "step1": "Envie o seu pedido com as datas, o número de viajantes e desejos especiais.",
+      "step2": "Confirme o seu e-mail com o código de 6 dígitos que lhe enviamos.",
+      "step3": "Respondemos com a disponibilidade, o seu motorista-guia e o preço final.",
+      "step4": "Nada é cobrado online: só confirma quando estiver satisfeito com o plano.",
+      "formTitle": "O seu pedido de reserva",
+      "browseTours": "Prefere um itinerário pronto? Veja os nossos passeios",
+      "whatsappQuestion": "Tem perguntas? Fale connosco no WhatsApp"
+    }
   },
   "loader": {
     "tagline": "Explore a Ilha Paraíso 🌴",
@@ -824,5 +842,13 @@
     "completedBody": "A sua viagem está marcada como concluída. Obrigado por viajar connosco – esperamos voltar a vê-lo.",
     "paidSubject": "Pagamento recebido",
     "paidBody": "Recebemos o seu pagamento para esta reserva. Obrigado!"
+  },
+  "consent": {
+    "title": "As suas escolhas de privacidade",
+    "message": "Utilizamos cookies de medição do Google Analytics e do Google Ads para perceber como o site é usado e medir os pedidos de passeios. Pode aceitá-los ou rejeitá-los; o site funciona em ambos os casos.",
+    "accept": "Aceitar",
+    "reject": "Rejeitar",
+    "policy": "Política de cookies",
+    "settings": "Definições de cookies"
   }
 }

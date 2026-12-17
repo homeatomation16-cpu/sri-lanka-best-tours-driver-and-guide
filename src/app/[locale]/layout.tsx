@@ -14,7 +14,9 @@ import { notFound } from "next/navigation";
 
 import { routing } from "@/i18n/routing";
 
-import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
+import Script from "next/script";
+import { analyticsConfigProblems, buildBootstrapScript, readAnalyticsConfig } from "@/lib/analytics";
+import AnalyticsClient from "@/components/AnalyticsClient";
 
 import "../globals.css";
 import "../theme.css";
@@ -42,6 +44,18 @@ import ThemeProviders from "@/components/ThemeProviders";
 ========================================================= */
 
 const defaultLocale = "en";
+
+/* =========================================================
+   1b. ANALYTICS (GA4 + Google Ads through one gtag.js loader)
+   IDs come from NEXT_PUBLIC_* variables (see .env.example). A missing or malformed ID only switches
+   that part off; the site keeps working.
+========================================================= */
+
+const analyticsConfig = readAnalyticsConfig();
+const analyticsBootstrap = buildBootstrapScript(analyticsConfig);
+if (process.env.NODE_ENV === "production") {
+  for (const problem of analyticsConfigProblems(process.env)) console.warn(`[analytics] ${problem}`);
+}
 
 /* =========================================================
    2. FONTS
@@ -486,11 +500,13 @@ export default async function LocaleLayout({
       >
         <ThemeProviders forced={theme.mode === "visitor" ? undefined : theme.mode}>
         {/* =================================================
-            GOOGLE TAG MANAGER
+            GOOGLE TAG (GA4 + Google Ads, Consent Mode v2)
+            One loader for the whole site; next/script runs it once, also across client navigation.
         ================================================= */}
 
-        <GoogleTagManager gtmId="GTM-WZFP43TS" />
-        <GoogleAnalytics gaId="G-62T0D6J38X" />
+        {analyticsBootstrap && (
+          <Script id="google-tag-bootstrap" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: analyticsBootstrap }} />
+        )}
 
         {/* =================================================
             INTERNATIONALIZATION
@@ -560,6 +576,9 @@ export default async function LocaleLayout({
 
           {/* anonymous visitor analytics (see Admin → Analytics) */}
           <PageTracker />
+
+          {/* WhatsApp / phone click tracking and the cookie consent banner */}
+          <AnalyticsClient enabled={Boolean(analyticsBootstrap)} />
 
           {/* falling snowflakes over the whole site (kept out of cards / tour cards / text) */}
           {theme.preset === "christmas" && <Snowfall />}

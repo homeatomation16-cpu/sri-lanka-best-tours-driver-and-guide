@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowUpRight, CheckCircle2, Clock, Loader2, Mail, MapPin, MessageCircle, Phone, Send, ShieldCheck, Star, Zap } from "lucide-react";
 import { useContact } from "@/components/ContactProvider";
+import { trackContactInquiry } from "@/lib/analytics";
 
 type FormState = { name: string; email: string; message: string };
 
@@ -28,8 +29,9 @@ export default function ContactPage() {
     try {
       const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, locale }) });
       const data = await res.json();
-      if (!data.success) throw new Error();
+      if (!res.ok || data.success !== true) throw new Error();
       setStatus("sent");
+      trackContactInquiry("contact_page");
     } catch {
       setStatus("error");
     }

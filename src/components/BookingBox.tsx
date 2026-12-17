@@ -1,11 +1,12 @@
 // src/components/BookingBox.tsx
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { useLocale, useTranslations } from "next-intl";
 import { useContact } from "@/components/ContactProvider";
+import { bookingReferenceFrom, trackBookingInquiry, trackBookingStart } from "@/lib/analytics";
 
 /**
  * Vehicle (and general) booking request. Same e-mail check as the tour form: step 1 sends a 6-digit
@@ -21,8 +22,15 @@ export default function BookingBox({ vehicle }: { vehicle?: any }) {
   const [otp, setOtp] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
+  const [reference, setReference] = useState("");
+  // Blocks a second submission while one is running or after the booking was created
+  const submitting = useRef(false);
+  const bookingType = vehicle ? "Vehicle" : "Request";
 
-  const handleChange = (key: string, value: string) => setForm((prev) => ({ ...prev, [key]: value }));
+  const handleChange = (key: string, value: string) => {
+    trackBookingStart({ bookingType, tourId: vehicle?.vehicleId });
+    setForm((prev) => ({ ...prev, [key]: value }));
+  };
   const people = Number(form.people);
 
   const sendCode = async () => {
@@ -50,6 +58,8 @@ export default function BookingBox({ vehicle }: { vehicle?: any }) {
       setMessage(t("invalidCode"));
       return;
     }
+    if (submitting.current) return;
+    submitting.current = true;
     setStatus("sending");
     setMessage("");
     try {
@@ -58,6 +68,7 @@ export default function BookingBox({ vehicle }: { vehicle?: any }) {
         body: JSON.stringify({ email: form.email.trim(), otp, action: "verify" }),
       })).json();
       if (!verify.success) {
+        submitting.current = false;
         setStatus("idle");
         setMessage(t("invalidCode"));
         return;
@@ -73,13 +84,14 @@ export default function BookingBox({ vehicle }: { vehicle?: any }) {
           // the server looks up the vehicle and its seats; general requests (/booking) have no vehicle
           vehicleId: vehicle?.vehicleId,
           itemName: vehicle ? undefined : "Booking request",
-          bookingType: vehicle ? "Vehicle" : "Request",
+          bookingType,
           emailProof: verify.proof,
           locale,
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (res.status === 403) {
+        submitting.current = false;
         // the proof expired or was already used: start the e-mail check again
         setStep("details");
         setStatus("idle");
@@ -87,17 +99,23 @@ export default function BookingBox({ vehicle }: { vehicle?: any }) {
         return;
       }
       if (res.status === 400) {
+        submitting.current = false;
         setStep("details");
         setStatus("idle");
         setMessage(t("missingFields"));
         return;
       }
-      if (!data.success) throw new Error();
+      const ref = bookingReferenceFrom(res.status, data);
+      if (!ref) throw new Error();
 
+      // Saved on the server with a unique reference: the only point where the booking conversion is sent
+      setReference(ref);
       setStatus("sent");
+      trackBookingInquiry({ reference: ref, bookingType, tourId: vehicle?.vehicleId });
       const text = `Booking Request (Verified ✅)\n\nVehicle: ${vehicle?.name || "Vehicle"}\nName: ${form.name}\nPassengers: ${people}\nPhone: ${form.phone || "Not provided"}\nDate: ${form.date || "Not specified"}\nTime: ${form.time || "Not specified"}\nNotes: ${form.notes || "None"}`;
       if (contact.whatsappme) window.open(`${contact.whatsappme}?text=${encodeURIComponent(text)}`, "_blank");
     } catch {
+      submitting.current = false;
       setStatus("error");
       setMessage(t("error"));
     }
@@ -190,7 +208,13 @@ export default function BookingBox({ vehicle }: { vehicle?: any }) {
       )}
 
       {message && <p role="alert" className="text-center text-sm text-red-600">{message}</p>}
-      {status === "sent" && <p role="status" className="text-center text-xs text-emerald-600">{t("whatsappOpened")}</p>}
+      {status === "sent" && (
+        <div role="status" className="space-y-1 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-center text-sm text-emerald-800">
+          <p className="font-semibold">{t("requestReceived")}</p>
+          {reference && <p>{t("reference", { ref: reference.slice(-8).toUpperCase() })}</p>}
+          {contact.whatsappme && <p className="text-xs">{t("whatsappOpened")}</p>}
+        </div>
+      )}
 
       <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-[10px] text-gray-500 pt-2">
         <span>{t("noPayment")}</span>

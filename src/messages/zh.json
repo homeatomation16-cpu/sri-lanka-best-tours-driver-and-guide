@@ -414,7 +414,25 @@
     "editDetails": "修改信息",
     "invalidCode": "验证码错误或已过期，请重新获取。",
     "verifyAgain": "验证已过期，请重新获取验证码。",
-    "missingFields": "请输入您的姓名、有效的电子邮箱和乘客人数。"
+    "missingFields": "请输入您的姓名、有效的电子邮箱和乘客人数。",
+    "reference": "申请编号：{ref}",
+    "requestReceived": "谢谢，我们已收到您的申请，通常会在 24 小时内通过电子邮件回复。",
+    "detailsRequired": "请输入您的姓名、有效的电子邮箱和出发日期。",
+    "childAgesRequired": "请选择每位儿童的年龄。",
+    "resendIn": "{seconds} 秒后可重新获取验证码",
+    "verifying": "正在验证…",
+    "page": {
+      "title": "申请您的斯里兰卡行程",
+      "intro": "告诉我们您的出行日期和人数。我们会确认司机和车辆的空闲情况，并通常在 24 小时内发送专属报价。提交申请免费，且无任何约束。",
+      "stepsTitle": "预订流程",
+      "step1": "提交申请，注明日期、人数及特殊需求。",
+      "step2": "用我们发送的 6 位验证码确认您的电子邮箱。",
+      "step3": "我们回复空闲情况、司机导游信息和最终价格。",
+      "step4": "网上不收取任何费用：您满意行程后再确认。",
+      "formTitle": "您的预订申请",
+      "browseTours": "想要现成的行程？浏览我们的线路",
+      "whatsappQuestion": "有疑问？通过 WhatsApp 联系我们"
+    }
   },
   "loader": {
     "tagline": "探索天堂岛 🌴",
@@ -824,5 +842,13 @@
     "completedBody": "您的行程已标记为完成。感谢您与我们同行，期待再次相见。",
     "paidSubject": "已收到付款",
     "paidBody": "我们已收到您此次预订的付款。谢谢！"
+  },
+  "consent": {
+    "title": "您的隐私选择",
+    "message": "我们使用 Google Analytics 和 Google Ads 的统计类 Cookie，以了解访客如何使用本网站并统计行程咨询。您可以接受或拒绝；无论哪种选择，网站都能正常使用。",
+    "accept": "接受",
+    "reject": "拒绝",
+    "policy": "Cookie 政策",
+    "settings": "Cookie 设置"
   }
 }

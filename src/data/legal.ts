@@ -4,7 +4,7 @@
 export type LegalSection = { heading: string; paragraphs?: string[]; list?: string[] };
 export type LegalDoc = { path: string; eyebrow: string; title: string; summary: string; updated: string; sections: LegalSection[] };
 
-const UPDATED = "22 November 2026";
+const UPDATED = "17 December 2026";
 
 export const PRIVACY: LegalDoc = {
   path: "/privacy-policy",
@@ -26,6 +26,7 @@ export const PRIVACY: LegalDoc = {
         "Your email address and a one-time code when you verify a booking request by email.",
         "Account details if you create an account or sign in, so you can see your requests and bookings.",
         "Anonymous visit statistics: the page viewed, language, referring site and a random browser id kept in your browser's local storage. We do not store your IP address for these statistics.",
+        "If you accept measurement cookies: Google Analytics and Google Ads measurement data, such as pages viewed, the device and browser type, the approximate region, and whether you sent an enquiry or clicked to contact us. Your name, email address, phone number and messages are never sent to Google.",
       ],
     },
     {
@@ -37,7 +38,7 @@ export const PRIVACY: LegalDoc = {
         "To understand which pages are useful and improve the website.",
         "To meet legal, accounting and tax obligations.",
       ],
-      paragraphs: ["We do not sell your personal information and we do not use it for third-party advertising."],
+      paragraphs: ["We do not sell your personal information. With your consent we use Google Analytics and Google Ads to measure how visitors find us and how many send an enquiry; this measurement contains no contact details."],
     },
     {
       heading: "Sharing your information",
@@ -178,12 +179,23 @@ export const COOKIES: LegalDoc = {
       heading: "Browser storage we use",
       list: [
         "A random visitor id (vid) in local storage, used for anonymous page-view counts. It contains no personal information and is not shared with advertisers.",
+        "sl_consent in local storage — remembers whether you accepted or rejected measurement cookies. sl_reported_inquiries — the reference of an enquiry already counted, so it is not counted twice.",
+      ],
+    },
+    {
+      heading: "Measurement cookies (only with your consent)",
+      list: [
+        "Google Analytics (_ga, _ga_*) — counts visits and shows which pages are useful. Kept for up to 2 years.",
+        "Google Ads (_gcl_au and similar) — tells us whether a visit from one of our ads led to an enquiry or a WhatsApp message. Kept for up to 90 days.",
+      ],
+      paragraphs: [
+        "In the EEA, the UK and Switzerland these cookies are off until you choose Accept. If your browser sends Do Not Track or Global Privacy Control, they stay off. You can change your choice at any time with the Cookie settings link at the bottom of every page.",
       ],
     },
     {
       heading: "Third-party content",
       paragraphs: [
-        "Some pages show an embedded Google Map. When it loads, Google may set its own cookies under the Google privacy policy. Links to WhatsApp, Facebook, Instagram, YouTube and TripAdvisor take you to those services, which apply their own cookie rules. We do not use advertising or cross-site tracking cookies.",
+        "Some pages show an embedded Google Map. When it loads, Google may set its own cookies under the Google privacy policy. Links to WhatsApp, Facebook, Instagram, YouTube and TripAdvisor take you to those services, which apply their own cookie rules. Apart from the Google Analytics and Google Ads measurement cookies described above, we do not use advertising or cross-site tracking cookies.",
       ],
     },
     {

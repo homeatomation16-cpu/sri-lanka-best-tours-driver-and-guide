@@ -414,7 +414,25 @@
     "editDetails": "Angaben bearbeiten",
     "invalidCode": "Der Code ist falsch oder abgelaufen. Bitte fordern Sie einen neuen an.",
     "verifyAgain": "Ihre Bestätigung ist abgelaufen. Bitte fordern Sie einen neuen Code an.",
-    "missingFields": "Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse und die Anzahl der Mitreisenden an."
+    "missingFields": "Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse und die Anzahl der Mitreisenden an.",
+    "reference": "Anfrage-Referenz: {ref}",
+    "requestReceived": "Vielen Dank – Ihre Anfrage ist eingegangen. Wir antworten per E-Mail, meist innerhalb von 24 Stunden.",
+    "detailsRequired": "Bitte geben Sie Ihren Namen, eine gültige E-Mail-Adresse und ein Startdatum ein.",
+    "childAgesRequired": "Bitte wählen Sie das Alter jedes Kindes.",
+    "resendIn": "Neuer Code in {seconds} s verfügbar",
+    "verifying": "Code wird geprüft…",
+    "page": {
+      "title": "Fragen Sie Ihre Sri-Lanka-Tour an",
+      "intro": "Nennen Sie uns Ihre Reisedaten und die Gruppengröße. Wir prüfen die Verfügbarkeit von Fahrer und Fahrzeug und senden Ihnen meist innerhalb von 24 Stunden ein persönliches Angebot. Die Anfrage ist kostenlos und unverbindlich.",
+      "stepsTitle": "So funktioniert die Buchung",
+      "step1": "Senden Sie Ihre Anfrage mit Reisedaten, Anzahl der Reisenden und besonderen Wünschen.",
+      "step2": "Bestätigen Sie Ihre E-Mail-Adresse mit dem 6-stelligen Code, den wir Ihnen senden.",
+      "step3": "Wir antworten mit Verfügbarkeit, Ihrem Fahrer-Guide und dem Endpreis.",
+      "step4": "Online wird nichts berechnet: Sie bestätigen erst, wenn Ihnen der Plan gefällt.",
+      "formTitle": "Ihre Buchungsanfrage",
+      "browseTours": "Lieber eine fertige Route? Unsere Touren ansehen",
+      "whatsappQuestion": "Erst Fragen? Schreiben Sie uns auf WhatsApp"
+    }
   },
   "loader": {
     "tagline": "Entdecken Sie das Inselparadies 🌴",
@@ -824,5 +842,13 @@
     "completedBody": "Ihre Reise ist als abgeschlossen markiert. Danke, dass Sie mit uns gereist sind – wir hoffen, Sie wiederzusehen.",
     "paidSubject": "Zahlung erhalten",
     "paidBody": "Wir haben Ihre Zahlung für diese Buchung erhalten. Vielen Dank!"
+  },
+  "consent": {
+    "title": "Ihre Datenschutz-Einstellungen",
+    "message": "Wir verwenden Mess-Cookies von Google Analytics und Google Ads, um zu verstehen, wie Besucher die Website nutzen, und um Tour-Anfragen zu messen. Sie können sie annehmen oder ablehnen; die Website funktioniert in beiden Fällen.",
+    "accept": "Akzeptieren",
+    "reject": "Ablehnen",
+    "policy": "Cookie-Richtlinie",
+    "settings": "Cookie-Einstellungen"
   }
 }

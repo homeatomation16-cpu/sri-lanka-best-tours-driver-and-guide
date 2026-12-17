@@ -414,7 +414,25 @@
     "editDetails": "Edit details",
     "invalidCode": "That code is wrong or has expired. Please request a new one.",
     "verifyAgain": "Your verification has expired. Please request a new code.",
-    "missingFields": "Please enter your name, a valid e-mail address and the number of passengers."
+    "missingFields": "Please enter your name, a valid e-mail address and the number of passengers.",
+    "reference": "Request reference: {ref}",
+    "requestReceived": "Thank you — your request has been received. We will reply by e-mail, usually within 24 hours.",
+    "detailsRequired": "Please enter your name, a valid e-mail address and a start date.",
+    "childAgesRequired": "Please select the age of each child.",
+    "resendIn": "You can request a new code in {seconds}s",
+    "verifying": "Checking your code…",
+    "page": {
+      "title": "Request your Sri Lanka tour",
+      "intro": "Tell us your travel dates and group size. We check driver and vehicle availability and reply with a tailored quote, usually within 24 hours. Sending a request is free and does not commit you to anything.",
+      "stepsTitle": "How booking works",
+      "step1": "Send your request with your dates, number of travellers and any special wishes.",
+      "step2": "Confirm your e-mail address with the 6-digit code we send you.",
+      "step3": "We reply with availability, your driver-guide and the final price.",
+      "step4": "Nothing is charged online: you confirm only when you are happy with the plan.",
+      "formTitle": "Your booking request",
+      "browseTours": "Prefer a ready-made itinerary? Browse our tours",
+      "whatsappQuestion": "Questions first? Chat with us on WhatsApp"
+    }
   },
   "loader": {
     "tagline": "Explore Paradise Island 🌴",
@@ -824,5 +842,13 @@
     "completedBody": "Your trip is marked as completed. Thank you for travelling with us – we hope to see you again.",
     "paidSubject": "Payment received",
     "paidBody": "We have received your payment for this booking. Thank you!"
+  },
+  "consent": {
+    "title": "Your privacy choices",
+    "message": "We use Google Analytics and Google Ads measurement cookies to understand how visitors use the site and to measure tour enquiries. You can accept or reject them; the site works either way.",
+    "accept": "Accept",
+    "reject": "Reject",
+    "policy": "Cookie Policy",
+    "settings": "Cookie settings"
   }
 }

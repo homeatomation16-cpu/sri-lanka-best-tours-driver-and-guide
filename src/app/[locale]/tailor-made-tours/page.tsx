@@ -6,10 +6,11 @@ import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { FaFacebook, FaInstagram, FaWhatsapp, FaYoutube } from "react-icons/fa";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Check, Sparkles, ArrowRight, Phone, Mail, MapPin, Coffee, Hotel, Users } from "lucide-react";
 import { useContact } from "@/components/ContactProvider";
 import { ListingHero } from "@/components/site/ListingPage";
+import { trackTailorMadeInquiry } from "@/lib/analytics";
 
 const initialForm = {
   travelWith: "", // Alone, Couple, Family, Friends
@@ -32,6 +33,7 @@ export default function TailorMadePage() {
   const contact = useContact();
   const t = useTranslations("tailorMade");
   const tTours = useTranslations("tours");
+  const locale = useLocale();
   
   const [form, setForm] = useState(initialForm);
   // Trip length (inclusive), derived from the chosen dates.
@@ -69,7 +71,29 @@ export default function TailorMadePage() {
       `*Interests:* ${holidayNames || "—"}` +
       (form.requirements ? `\n*Requirements:* ${form.requirements}` : "");
 
+    // WhatsApp opens straight from the click (so pop-up blockers allow it) ...
     window.open(`${contact.whatsappme}?text=${encodeURIComponent(message)}`, "_blank");
+
+    // ... and the request is also saved for the team (Admin → Inquiries). Only a saved request counts
+    // as a tailor-made inquiry in analytics; a failed save never blocks the WhatsApp hand-over.
+    fetch("/api/tailor-made", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        ...form,
+        name: form.name.trim(),
+        email: form.email.trim(),
+        additionalRequirements: form.requirements,
+        estimatedDays,
+        locale,
+      }),
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success === true) trackTailorMadeInquiry();
+      })
+      .catch(() => {});
   };
 
   return (

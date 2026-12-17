@@ -40,6 +40,9 @@ Next.js Documentation - learn about Next.js features and API.
 
 Learn Next.js - an interactive Next.js tutorial.
 
+Analytics and conversion tracking
+GA4, Google Ads conversions, consent and the environment variables they need: see docs/analytics.md.
+
 Deploy on Vercel
 The easiest way to deploy your Next.js app is to use the Vercel Platform.
 

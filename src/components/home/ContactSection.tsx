@@ -6,6 +6,7 @@ import { CheckCircle2, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import CinematicSection from "@/components/cinematic/CinematicSection";
 import DecoShapes from "@/components/home/DecoShapes";
 import { useContact } from "@/components/ContactProvider";
+import { trackContactInquiry } from "@/lib/analytics";
 
 /**
  * CONTACT / BOOKING — enquiry form with client-side validation.
@@ -55,8 +56,9 @@ export default function ContactSection() {
         body: JSON.stringify({ ...form, name: form.name.trim(), email: form.email.trim(), locale }),
       });
       const data = await res.json();
-      if (!data.success) throw new Error("failed");
+      if (!res.ok || data.success !== true) throw new Error("failed");
       setStatus("sent");
+      trackContactInquiry("home");
       setForm({ name: "", email: "", phone: "", message: "" });
     } catch {
       setStatus("failed");
@@ -82,7 +84,7 @@ export default function ContactSection() {
           <h2 className="font-playfair text-3xl leading-tight sm:text-4xl">{t("heading")}</h2>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-white/75 sm:mt-4 sm:text-base">{t("sub")}</p>
           <ul className="mt-4 space-y-2 text-sm text-white/85 sm:mt-6 sm:space-y-3 sm:text-base">
-            <li><a href={contact.whatsappme} target="_blank" rel="noopener noreferrer" className="contact-line"><MessageCircle size={20} aria-hidden="true" />WhatsApp {contact.whatsapp || contact.phone}</a></li>
+            <li><a href={contact.whatsappme} target="_blank" rel="noopener noreferrer" data-analytics-location="home_contact" className="contact-line"><MessageCircle size={20} aria-hidden="true" />WhatsApp {contact.whatsapp || contact.phone}</a></li>
             <li><a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="contact-line"><Phone size={20} aria-hidden="true" />{contact.phone}</a></li>
             <li><a href={`mailto:${contact.email}`} className="contact-line"><Mail size={20} aria-hidden="true" className="shrink-0" /><span className="min-w-0 break-all">{contact.email}</span></a></li>
           </ul>

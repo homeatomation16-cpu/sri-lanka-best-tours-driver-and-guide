@@ -11,6 +11,7 @@ export default async function WhatsAppButton({ contact }: { contact: SiteSetting
   return (
     <a
       href={contact.whatsappme}
+      data-analytics-location="floating_button"
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${t("whatsappUs")} ${contact.whatsapp}`}

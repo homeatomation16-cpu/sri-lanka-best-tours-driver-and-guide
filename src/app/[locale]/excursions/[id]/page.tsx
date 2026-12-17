@@ -8,6 +8,7 @@ import { EXCURSIONS } from "@/data/excursions";
 import { EXCURSION_DETAILS } from "@/data/excursionDetails";
 import PackagePrice from "@/components/PackagePrice";
 import BookingForm from "@/components/BookingForm";
+import TrackTourView from "@/components/TrackTourView";
 import { getSiteSettings } from "@/lib/siteSettings";
 import { PhoneCallIcon } from "lucide-react";
 import { Metadata } from "next";
@@ -251,6 +252,7 @@ export default async function ExcursionPage({
             </div>
 
             <BookingForm tour={{ title: translatedTitle }} />
+            <TrackTourView tourId={id} tourType="excursion" />
           </div>
         </div>
       </div>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import BookingForm from "@/components/BookingForm";
+import TrackTourView from "@/components/TrackTourView";
 import { Link } from "@/i18n/navigation";
 import TourRouteMap from "@/components/TourRouteMap";
 import { getActiveTours, getTourById } from "@/lib/tourData";
@@ -246,6 +247,7 @@ export default async function TourDetailsPage({ params }: Props) {
             <div className="space-y-8">
               {/* මෙතැනට tourPlain එක යැවීමට මතක තබාගන්න */}
               <BookingForm tour={tour} lengths={lengths} sticky={false} />
+              <TrackTourView tourId={tour.tourId} tourType="tour" />
 
               {/* Route map: itinerary stops in order on the Sri Lanka terrain map */}
               {tour.stops?.length > 0 && (

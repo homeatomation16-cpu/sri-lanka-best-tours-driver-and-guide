@@ -414,7 +414,25 @@
     "editDetails": "Modifica dati",
     "invalidCode": "Il codice è errato o scaduto. Richiedine uno nuovo.",
     "verifyAgain": "La verifica è scaduta. Richiedi un nuovo codice.",
-    "missingFields": "Inserisci il tuo nome, un indirizzo e-mail valido e il numero di passeggeri."
+    "missingFields": "Inserisci il tuo nome, un indirizzo e-mail valido e il numero di passeggeri.",
+    "reference": "Riferimento della richiesta: {ref}",
+    "requestReceived": "Grazie, abbiamo ricevuto la tua richiesta. Ti risponderemo via e-mail, di solito entro 24 ore.",
+    "detailsRequired": "Inserisci il tuo nome, un indirizzo e-mail valido e una data di inizio.",
+    "childAgesRequired": "Seleziona l’età di ogni bambino.",
+    "resendIn": "Nuovo codice disponibile tra {seconds} s",
+    "verifying": "Verifica del codice…",
+    "page": {
+      "title": "Richiedi il tuo tour in Sri Lanka",
+      "intro": "Indicaci le date del viaggio e il numero di partecipanti. Verifichiamo la disponibilità di autista e veicolo e ti inviamo un preventivo su misura, di solito entro 24 ore. La richiesta è gratuita e senza impegno.",
+      "stepsTitle": "Come funziona la prenotazione",
+      "step1": "Invia la richiesta con le date, il numero di viaggiatori ed eventuali desideri.",
+      "step2": "Conferma il tuo indirizzo e-mail con il codice a 6 cifre che ti inviamo.",
+      "step3": "Ti rispondiamo con disponibilità, il tuo autista-guida e il prezzo finale.",
+      "step4": "Nessun addebito online: confermi solo quando il programma ti soddisfa.",
+      "formTitle": "La tua richiesta di prenotazione",
+      "browseTours": "Preferisci un itinerario già pronto? Scopri i nostri tour",
+      "whatsappQuestion": "Hai domande? Scrivici su WhatsApp"
+    }
   },
   "loader": {
     "tagline": "Esplora l'Isola del Paradiso 🌴",
@@ -824,5 +842,13 @@
     "completedBody": "Il tuo viaggio risulta completato. Grazie per aver viaggiato con noi – speriamo di rivederti.",
     "paidSubject": "Pagamento ricevuto",
     "paidBody": "Abbiamo ricevuto il tuo pagamento per questa prenotazione. Grazie!"
+  },
+  "consent": {
+    "title": "Le tue scelte sulla privacy",
+    "message": "Utilizziamo cookie di misurazione di Google Analytics e Google Ads per capire come viene usato il sito e misurare le richieste di tour. Puoi accettarli o rifiutarli; il sito funziona in entrambi i casi.",
+    "accept": "Accetta",
+    "reject": "Rifiuta",
+    "policy": "Cookie Policy",
+    "settings": "Impostazioni cookie"
   }
 }

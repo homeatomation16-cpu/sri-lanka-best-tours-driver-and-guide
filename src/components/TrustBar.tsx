@@ -48,7 +48,7 @@ export default async function TrustBar({ contact }: { contact: SiteSettings }) {
   return (
     <>
       {/* SECTION 1 — Trust & Social */}
-      <section className="relative bg-white overflow-hidden">
+      <section className="relative bg-white overflow-hidden" data-analytics-location="trust_bar">
         <div className="h-1.5 w-full bg-linear-to-r from-orange-400 via-pink-500 to-amber-400" />
 
         <div className="max-w-7xl mx-auto px-6 py-12">

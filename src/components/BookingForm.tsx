@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
 import { useLocale, useTranslations } from "next-intl";
@@ -9,6 +9,7 @@ import { useRouter } from "@/i18n/navigation";
 import { useContact } from "@/components/ContactProvider";
 import { getGroupPrice, getMaximumPeople } from "@/utils/tourPricing";
 import { formatUsd } from "@/lib/tourPricingCore";
+import { bookingReferenceFrom, trackBookingInquiry, trackBookingStart } from "@/lib/analytics";
 
 interface Tour {
   title: string;
@@ -67,6 +68,10 @@ export default function BookingForm({ tour, lengths = [], sticky = true }: Booki
   const [showOtpField, setShowOtpField] = useState(false);
   const [otp, setOtp] = useState("");
   const [timer, setTimer] = useState(0);
+  const [formError, setFormError] = useState("");
+  const [reference, setReference] = useState("");
+  // Blocks a second submission while one is running or after the booking was created
+  const submitting = useRef(false);
 
   // Price estimate: the whole-group price for adults + children (live-site price list)
   const count = (value: string) => Math.max(0, Math.floor(Number(value) || 0));
@@ -91,6 +96,7 @@ export default function BookingForm({ tour, lengths = [], sticky = true }: Booki
   }, [timer]);
 
   const handleChange = (key: keyof typeof form, value: string) => {
+    trackBookingStart({ bookingType: "Tour", tourId: tour.tourId });
     setForm((prev) => {
       const next = { ...prev, [key]: value };
       // Fill the end date from the start date and the tour's length
@@ -107,23 +113,20 @@ export default function BookingForm({ tour, lengths = [], sticky = true }: Booki
     });
   };
 
-  // OTP යැවීම සහ Resend කිරීමේ පොදු Function එක
+  // Sends (or re-sends) the 6-digit e-mail code; no conversion is sent here
   const handleSendOtp = async () => {
-    if (!form.name || !form.email) {
-      alert("Please enter your name and email first.");
-      return;
-    }
-    if (!form.date) {
-      alert(`${t("startDate")} *`);
+    setFormError("");
+    if (!form.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) || !form.date) {
+      setFormError(t("detailsRequired"));
       return;
     }
     if (adults < 1) {
-      alert(t("minimumPeopleError", { count: 1 }));
+      setFormError(t("minimumPeopleError", { count: 1 }));
       return;
     }
     const agesNeeded = Math.min(children, MAX_CHILD_AGES);
     if (childrenAges.slice(0, agesNeeded).filter((age) => age !== "" && age !== undefined).length < agesNeeded) {
-      alert(`${t("childrenAges")} *`);
+      setFormError(t("childAgesRequired"));
       return;
     }
 
@@ -141,19 +144,22 @@ export default function BookingForm({ tour, lengths = [], sticky = true }: Booki
         setTimer(60); // තත්පර 60කට පසු Resend කළ හැක
         setOtp(""); // පරණ OTP එක තිබුනේ නම් එය ඉවත් කරයි
       } else {
-        throw new Error(data.error || "Failed to send OTP");
+        throw new Error(data.error || data.message);
       }
     } catch (error: any) {
       setStatus("error");
-      alert(error.message || "Something went wrong. Please try again.");
+      setFormError(error?.message || t("error"));
     }
   };
 
   const handleSubmit = async () => {
-    if (!otp || otp.length < 6) {
-      alert("Please enter a valid 6-digit verification code.");
+    setFormError("");
+    if (!/^\d{6}$/.test(otp)) {
+      setFormError(t("invalidCode"));
       return;
     }
+    if (submitting.current) return;
+    submitting.current = true;
 
     setStatus("sending");
     try {
@@ -165,7 +171,8 @@ export default function BookingForm({ tour, lengths = [], sticky = true }: Booki
       const verifyData = await verifyRes.json();
 
       if (!verifyData.success) {
-        alert(verifyData.error || "Invalid or Expired OTP.");
+        submitting.current = false;
+        setFormError(t("invalidCode"));
         setStatus("idle");
         return;
       }
@@ -199,20 +206,34 @@ export default function BookingForm({ tour, lengths = [], sticky = true }: Booki
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 403) {
+        // the e-mail proof expired or was already used: verify again
+        submitting.current = false;
+        setFormError(t("verifyAgain"));
+        setShowOtpField(false);
+        setStatus("idle");
+        return;
+      }
       if (res.status === 409 && data.error === "priceChanged") {
+        submitting.current = false;
         setPriceNotice(t("priceChanged", { price: formatUsd(data.quote.totalCents) }));
         setShowOtpField(false);
         setStatus("idle");
         router.refresh();
         return;
       }
-      if (!data.success) throw new Error();
+      const ref = bookingReferenceFrom(res.status, data);
+      if (!ref) throw new Error();
+      // Saved on the server with a unique reference: the only point where the booking conversion is sent
+      setReference(ref);
+      trackBookingInquiry({ reference: ref, bookingType: "Tour", tourId: tour.tourId });
       const confirmed = data.booking as { totalPrice?: number; vehicle?: string } | undefined;
 
       // Final WhatsApp Redirection
       const lines = [
         "Booking Request (Verified ✅)",
+        `Reference: ${ref.slice(-8).toUpperCase()}`,
         "",
         `Tour: ${tour.title}`,
         `Name: ${form.name}`,
@@ -227,11 +248,13 @@ export default function BookingForm({ tour, lengths = [], sticky = true }: Booki
         `Message: ${form.notes}`,
       ];
 
-      // 'whatsappme' variable එක නිවැරදිව භාවිතා කිරීම
-      window.open(`${contact.whatsappme}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
       setStatus("sent");
+      // Hand-over to WhatsApp with the request details (not counted as a WhatsApp click conversion)
+      if (contact.whatsappme) window.open(`${contact.whatsappme}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     } catch {
+      submitting.current = false;
       setStatus("error");
+      setFormError(t("error"));
     }
   };
 
@@ -362,11 +385,12 @@ export default function BookingForm({ tour, lengths = [], sticky = true }: Booki
             </div>
 
             <button
+              type="button"
               onClick={handleSendOtp}
               disabled={status === "sending"}
               className="w-full py-3 sm:py-4 bg-orange-700 hover:bg-orange-600 text-white rounded-md font-bold uppercase text-xs tracking-widest transition-all disabled:opacity-50"
             >
-              {status === "sending" ? "Sending OTP..." : "Get Verification Code"}
+              {status === "sending" ? t("sending") : t("getCode")}
             </button>
           </>
         ) : (
@@ -375,62 +399,76 @@ export default function BookingForm({ tour, lengths = [], sticky = true }: Booki
             <div className="bg-orange-500/10 border border-orange-500/20 p-4 rounded-lg flex items-start gap-3">
               <AlertCircle className="text-orange-500 shrink-0" size={18} />
               <div className="flex-1">
-                <p className="text-xs text-stone-300">
-                  Code sent to <span className="text-white font-bold">{form.email}</span>
-                </p>
-                <button
-                  onClick={() => {
-                    setShowOtpField(false);
-                    setOtp("");
-                    setStatus("idle");
-                  }}
-                  className="text-[10px] text-orange-500 font-bold uppercase mt-1 flex items-center gap-1 hover:underline"
-                >
-                  <Edit2 size={10} /> Edit Details
-                </button>
+                <p className="text-xs text-stone-300">{t("codeSent", { email: form.email.trim() })}</p>
+                {status !== "sent" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowOtpField(false);
+                      setOtp("");
+                      setStatus("idle");
+                      setFormError("");
+                    }}
+                    className="min-h-11 text-[10px] text-orange-500 font-bold uppercase flex items-center gap-1 hover:underline"
+                  >
+                    <Edit2 size={10} aria-hidden="true" /> {t("editDetails")}
+                  </button>
+                )}
               </div>
             </div>
 
             <div>
-              <label className={labelClass}>Verification Code</label>
+              <label className={labelClass} htmlFor="bf-code">{t("code")}</label>
               <input
+                id="bf-code"
                 className={`${inputClass} text-center text-2xl tracking-[8px] font-bold border-orange-500/50`}
                 maxLength={6}
+                inputMode="numeric"
+                autoComplete="one-time-code"
                 placeholder="••••••"
                 value={otp}
-                onChange={(e) => setOtp(e.target.value)}
+                disabled={status === "sent"}
+                onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
               />
             </div>
 
             <button
+              type="button"
               onClick={handleSubmit}
               disabled={status === "sending" || status === "sent"}
               className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-md font-bold uppercase text-xs tracking-widest transition-all disabled:opacity-50"
             >
-              {status === "sending" ? "Verifying..." : status === "sent" ? "Verified! ✅" : "Confirm Booking"}
+              {status === "sending" ? t("verifying") : status === "sent" ? t("sent") : t("confirm")}
             </button>
 
-            <div className="text-center">
+            {status === "sent" && (
+              <div role="status" className="space-y-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-center text-sm text-emerald-200">
+                <p className="font-semibold">{t("requestReceived")}</p>
+                {reference && <p>{t("reference", { ref: reference.slice(-8).toUpperCase() })}</p>}
+              </div>
+            )}
+
+            {status !== "sent" && <div className="text-center">
               {timer > 0 ? (
-                <p className="text-[10px] text-stone-500">
-                  Resend code available in <span className="text-orange-500 font-bold">{timer}s</span>
-                </p>
+                <p className="text-[10px] text-stone-500">{t("resendIn", { seconds: timer })}</p>
               ) : (
-                <button onClick={handleSendOtp} className="text-[10px] text-orange-500 font-bold uppercase flex items-center gap-1 mx-auto hover:text-orange-400 transition-colors">
-                  <RefreshCw size={12} className={status === "sending" ? "animate-spin" : ""} /> Resend New OTP
+                <button type="button" onClick={handleSendOtp} disabled={status === "sending"} className="min-h-11 text-[10px] text-orange-500 font-bold uppercase flex items-center gap-1 mx-auto hover:text-orange-400 transition-colors">
+                  <RefreshCw size={12} aria-hidden="true" className={status === "sending" ? "animate-spin" : ""} /> {t("resend")}
                 </button>
               )}
-            </div>
+            </div>}
           </div>
         )}
+
+        {formError && <p role="alert" className="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-200">{formError}</p>}
 
         {/* Footer Info */}
         <div className="pt-3 sm:pt-4 border-t border-white/5 flex flex-wrap justify-center gap-4 text-[10px] text-stone-500 uppercase font-bold tracking-tighter">
           <span className="flex items-center gap-1">
-            <CheckCircle size={10} /> No Prepayment
+            <CheckCircle size={10} aria-hidden="true" /> {t("noPayment").replace(/^🔒\s*/u, "")}
           </span>
           <span className="flex items-center gap-1">
-            <CheckCircle size={10} /> Fast Response
+            <CheckCircle size={10} aria-hidden="true" /> {t("fastResponse")}
           </span>
         </div>
       </div>

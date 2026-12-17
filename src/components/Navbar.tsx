@@ -170,7 +170,7 @@ export default function Navbar() {
                 {tHome("bookNow")}
               </Link>
 
-              <a href={contact.whatsappme} target="_blank" rel="noopener noreferrer" className="font-medium text-brand">
+              <a href={contact.whatsappme} target="_blank" rel="noopener noreferrer" data-analytics-location="navbar_menu" className="font-medium text-brand">
                 {t("whatsapp")}
               </a>
             </div>

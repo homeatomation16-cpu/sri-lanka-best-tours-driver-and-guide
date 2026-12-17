@@ -414,7 +414,25 @@
     "editDetails": "Modifier les informations",
     "invalidCode": "Ce code est incorrect ou a expiré. Veuillez en demander un nouveau.",
     "verifyAgain": "Votre vérification a expiré. Veuillez demander un nouveau code.",
-    "missingFields": "Veuillez indiquer votre nom, une adresse e-mail valide et le nombre de passagers."
+    "missingFields": "Veuillez indiquer votre nom, une adresse e-mail valide et le nombre de passagers.",
+    "reference": "Référence de la demande : {ref}",
+    "requestReceived": "Merci, votre demande a bien été reçue. Nous vous répondrons par e-mail, généralement sous 24 heures.",
+    "detailsRequired": "Veuillez saisir votre nom, une adresse e-mail valide et une date de début.",
+    "childAgesRequired": "Veuillez indiquer l’âge de chaque enfant.",
+    "resendIn": "Nouveau code disponible dans {seconds} s",
+    "verifying": "Vérification du code…",
+    "page": {
+      "title": "Demandez votre circuit au Sri Lanka",
+      "intro": "Indiquez vos dates de voyage et la taille de votre groupe. Nous vérifions la disponibilité du chauffeur et du véhicule et vous envoyons un devis personnalisé, généralement sous 24 heures. La demande est gratuite et sans engagement.",
+      "stepsTitle": "Comment réserver",
+      "step1": "Envoyez votre demande avec vos dates, le nombre de voyageurs et vos souhaits particuliers.",
+      "step2": "Confirmez votre adresse e-mail avec le code à 6 chiffres que nous vous envoyons.",
+      "step3": "Nous vous répondons avec la disponibilité, votre chauffeur-guide et le prix final.",
+      "step4": "Aucun paiement en ligne : vous confirmez seulement lorsque le programme vous convient.",
+      "formTitle": "Votre demande de réservation",
+      "browseTours": "Vous préférez un itinéraire tout prêt ? Découvrez nos circuits",
+      "whatsappQuestion": "Des questions ? Écrivez-nous sur WhatsApp"
+    }
   },
   "loader": {
     "tagline": "Explorez l'Île Paradis 🌴",
@@ -824,5 +842,13 @@
     "completedBody": "Votre voyage est indiqué comme terminé. Merci d'avoir voyagé avec nous – au plaisir de vous revoir.",
     "paidSubject": "Paiement reçu",
     "paidBody": "Nous avons bien reçu votre paiement pour cette réservation. Merci !"
+  },
+  "consent": {
+    "title": "Vos choix de confidentialité",
+    "message": "Nous utilisons des cookies de mesure Google Analytics et Google Ads pour comprendre l’utilisation du site et mesurer les demandes de circuits. Vous pouvez les accepter ou les refuser ; le site fonctionne dans les deux cas.",
+    "accept": "Accepter",
+    "reject": "Refuser",
+    "policy": "Politique de cookies",
+    "settings": "Paramètres des cookies"
   }
 }

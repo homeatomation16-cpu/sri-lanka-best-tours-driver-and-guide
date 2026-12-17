@@ -414,7 +414,25 @@
     "editDetails": "Editar datos",
     "invalidCode": "El código es incorrecto o ha caducado. Solicita uno nuevo.",
     "verifyAgain": "Tu verificación ha caducado. Solicita un código nuevo.",
-    "missingFields": "Introduce tu nombre, un correo electrónico válido y el número de pasajeros."
+    "missingFields": "Introduce tu nombre, un correo electrónico válido y el número de pasajeros.",
+    "reference": "Referencia de la solicitud: {ref}",
+    "requestReceived": "Gracias, hemos recibido tu solicitud. Te responderemos por correo electrónico, normalmente en 24 horas.",
+    "detailsRequired": "Introduce tu nombre, un correo electrónico válido y una fecha de inicio.",
+    "childAgesRequired": "Selecciona la edad de cada niño.",
+    "resendIn": "Podrás pedir un nuevo código en {seconds} s",
+    "verifying": "Comprobando el código…",
+    "page": {
+      "title": "Solicita tu tour por Sri Lanka",
+      "intro": "Indícanos tus fechas de viaje y el tamaño del grupo. Comprobamos la disponibilidad del conductor y del vehículo y te enviamos un presupuesto a medida, normalmente en 24 horas. La solicitud es gratuita y sin compromiso.",
+      "stepsTitle": "Cómo funciona la reserva",
+      "step1": "Envía tu solicitud con tus fechas, el número de viajeros y tus deseos especiales.",
+      "step2": "Confirma tu correo electrónico con el código de 6 dígitos que te enviamos.",
+      "step3": "Te respondemos con la disponibilidad, tu conductor-guía y el precio final.",
+      "step4": "No se cobra nada en línea: solo confirmas cuando el plan te convence.",
+      "formTitle": "Tu solicitud de reserva",
+      "browseTours": "¿Prefieres un itinerario ya preparado? Ver nuestros tours",
+      "whatsappQuestion": "¿Tienes preguntas? Escríbenos por WhatsApp"
+    }
   },
   "loader": {
     "tagline": "Explora la Isla Paraíso 🌴",
@@ -824,5 +842,13 @@
     "completedBody": "Tu viaje figura como completado. Gracias por viajar con nosotros; esperamos verte de nuevo.",
     "paidSubject": "Pago recibido",
     "paidBody": "Hemos recibido tu pago para esta reserva. ¡Gracias!"
+  },
+  "consent": {
+    "title": "Tus opciones de privacidad",
+    "message": "Usamos cookies de medición de Google Analytics y Google Ads para entender cómo se usa el sitio y medir las solicitudes de tours. Puedes aceptarlas o rechazarlas; el sitio funciona en ambos casos.",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "policy": "Política de cookies",
+    "settings": "Configuración de cookies"
   }
 }

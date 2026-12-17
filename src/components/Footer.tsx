@@ -7,6 +7,8 @@ import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import { FaTripadvisor } from "react-icons/fa";
 import { Link } from "@/i18n/navigation";
+import { ConsentSettingsButton } from "@/components/AnalyticsClient";
+import { readAnalyticsConfig } from "@/lib/analytics";
 import { getSiteSettings } from "@/lib/siteSettings";
 import { getActiveTours } from "@/lib/tourData";
 import { TOURS as EN_DESTINATIONS } from "@/data/destinations/en";
@@ -173,6 +175,7 @@ export default async function Footer() {
             <Link href="/privacy-policy" className="hover:text-white">{t("privacy")}</Link>
             <Link href="/terms-and-conditions" className="hover:text-white">{t("terms")}</Link>
             <Link href="/cookie-policy" className="hover:text-white">{t("cookies")}</Link>
+            {(readAnalyticsConfig().gaId || readAnalyticsConfig().adsId) && <ConsentSettingsButton className="hover:text-white" />}
             <Link href="/account" className="hover:text-white">{tAccount("myAccount")}</Link>
           </nav>
         </div>
